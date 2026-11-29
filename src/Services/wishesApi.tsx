@@ -1,5 +1,5 @@
 const API_URL =
-  'https://Mohamed-wedding-backend.vercel.app/api';
+  'https://back-elanhas.vercel.app/api';
 
 export async function createWish(data) {
   const response = await fetch(`${API_URL}/wishes`, {
