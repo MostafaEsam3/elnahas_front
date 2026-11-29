@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer base {
+  :root {
+    /* Main Background & Text */
+    --background: 353 78% 16%;
+    --foreground: 35 100% 95%;
+
+    --card: 353 75% 12%;
+    --card-foreground: 35 100% 95%;
+
+    --popover: 353 75% 12%;
+    --popover-foreground: 35 100% 95%;
+
+    --primary: 38 47% 60%;
+    --primary-foreground: 353 85% 8%;
+
+    --secondary: 352 72% 25%;
+    --secondary-foreground: 35 100% 95%;
+
+    --muted: 353 50% 22%;
+    --muted-foreground: 35 35% 78%;
+
+    --accent: 39 66% 73%;
+    --accent-foreground: 353 85% 8%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 38 47% 60%;
+    --input: 38 47% 60%;
+    --ring: 39 66% 73%;
+
+    --radius: 0.5rem;
+
+    /* Burgundy Palette */
+    --burgundy: 353 78% 16%;
+    --burgundy-deep: 353 85% 8%;
+    --burgundy-light: 352 72% 25%;
+
+    /* Luxury Gold Palette */
+    --gold: 38 47% 60%;
+    --gold-light: 39 66% 73%;
+    --gold-bright: 43 80% 82%;
+
+    /* Ivory Text */
+    --cream: 35 100% 95%;
+    --cream-dark: 35 35% 78%;
+
+    --wine: 352 72% 25%;
+
+    /* Sidebar */
+    --sidebar-background: 353 85% 8%;
+    --sidebar-foreground: 35 100% 95%;
+    --sidebar-primary: 38 47% 60%;
+    --sidebar-primary-foreground: 353 85% 8%;
+    --sidebar-accent: 352 72% 25%;
+    --sidebar-accent-foreground: 35 100% 95%;
+    --sidebar-border: 38 47% 60%;
+    --sidebar-ring: 39 66% 73%;
+  }
+}
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Great Vibes', cursive;
+  }
+}
+
+@layer utilities {
+  .font-script {
+    font-family: 'Great Vibes', cursive;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-body {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .font-diwani {
+    font-family: 'Aref Ruqaa', 'Amiri', serif;
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gold-light)),
+      hsl(var(--gold)),
+      hsl(var(--gold-bright))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-burgundy-gradient {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--burgundy-deep)),
+      hsl(var(--burgundy)),
+      hsl(var(--burgundy-deep))
+    );
+  }
+
+  .gold-glow {
+    box-shadow:
+      0 0 30px hsl(var(--gold) / 0.15),
+      0 0 60px hsl(var(--gold) / 0.08);
+  }
+
+  .gold-border {
+    border: 1px solid hsl(var(--gold) / 0.3);
+  }
+
+  .separator-ornament {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--gold) / 0.5),
+      transparent
+    );
+    height: 1px;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--burgundy-deep));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--gold) / 0.3);
+  border-radius: 3px;
+}
+
+/* Glow pulse for calendar */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px hsl(var(--gold) / 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 20px hsl(var(--gold) / 0.7);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
