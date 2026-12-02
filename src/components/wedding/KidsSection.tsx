@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import kidsPhoto from "@/assets/Charming Young Duo in Formal Attire.png";
+import kidsPhoto from "@/assets/ChatGPT Image Dec 2, 2026, 05_11_54 PM.jpg";
 
 const slowFade = { duration: 1.8, ease: "easeOut" as const };
 
